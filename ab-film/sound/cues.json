@@ -1,7 +1,35 @@
-{"duration": 62.633,
+{
+ "duration": 64.733,
  "effects": [
-  {"at": 8.0, "file": "roof_slide-lv.wav", "gain_db": 0, "event": "roof slide B starts"},
-  {"at": 31.1, "file": "ski_lift-lv.wav", "gain_db": 0, "event": "ski lift B starts"},
-  {"at": 52.867, "file": "ice_skating-lv.wav", "gain_db": 0, "event": "ice skating B starts"},
-  {"at": 59.533, "file": "chime-short.wav", "gain_db": -14, "event": "logo bar arrives"}
- ]}
+  {
+   "at": 0.933,
+   "file": "asmr-pop.wav",
+   "gain_db": -16,
+   "event": "intro: Mirelo mark lands"
+  },
+  {
+   "at": 10.0,
+   "file": "roof_slide-lv.wav",
+   "gain_db": 0,
+   "event": "roof slide B starts"
+  },
+  {
+   "at": 33.1,
+   "file": "ski_lift-lv.wav",
+   "gain_db": 0,
+   "event": "ski lift B starts"
+  },
+  {
+   "at": 54.867,
+   "file": "ice_skating-lv.wav",
+   "gain_db": 0,
+   "event": "ice skating B starts"
+  },
+  {
+   "at": 61.533,
+   "file": "chime-short.wav",
+   "gain_db": -14,
+   "event": "logo bar arrives"
+  }
+ ]
+}

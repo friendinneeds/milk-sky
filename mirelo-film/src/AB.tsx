@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Freeze, OffthreadVideo, Sequence, interpolateColors, staticFile, useCurrentFrame} from 'remotion';
-import {C, DISPLAY, FPS, ramp} from './theme';
+import {C, DISPLAY, FPS, ramp, easeIn, outCubic, inOutCubic} from './theme';
 import {Ending} from './Ending';
 import {ClipGuard} from './ClipGuard';
 import logo from './logo-data.json';
@@ -22,15 +22,16 @@ export const AB_CLIPS = [
   {key: 'ice_skating', title: 'Ice skating', frames: 400},
 ];
 export const AB_ENDING = Math.round(3.2 * FPS);
+export const AB_INTRO = 2 * FPS; // 2.0 s, after the user's screen-recording reference
 export const abStarts = () => {
-  let t = 0;
+  let t = AB_INTRO;
   return AB_CLIPS.map((c) => {
     const s = {a: t, b: t + c.frames};
     t += c.frames * 2;
     return s;
   });
 };
-export const AB_TOTAL = AB_CLIPS.reduce((n, c) => n + c.frames * 2, 0) + AB_ENDING;
+export const AB_TOTAL = AB_INTRO + AB_CLIPS.reduce((n, c) => n + c.frames * 2, 0) + AB_ENDING;
 
 const PANEL_H = 730;
 const PANEL_W = Math.round((PANEL_H * 4) / 5); // clips are 1080x1350 (4:5)
@@ -101,11 +102,70 @@ const ClipAB: React.FC<{clip: (typeof AB_CLIPS)[number]}> = ({clip}) => {
   );
 };
 
+
+// Intro, timed from the reference recording: "Introducing" (0 to 0.9 s), the lockup builds (0.9 to 1.25 s),
+// then the grey question joins it and the pair re-centres (1.3 to 1.6 s), hold to 2.0 s.
+// Whole words only (the skill bans letter-by-letter text).
+const LOCK_H = 112;
+const LOCK_W = (LOCK_H * 1014.1875) / 256;
+const Q_GAP = 40;
+const Q_W = 790; // measured width of the question at 92 px
+const Intro: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  const inP = ramp(t, -0.08, 0.45); // already arriving on frame 0
+  const shrink = ramp(t, 0.4, 0.45, inOutCubic);
+  const out = ramp(t, 0.8, 0.12, easeIn);
+  const mark = ramp(t, 0.9, 0.3, outCubic);
+  const word = ramp(t, 1.0, 0.3, outCubic);
+  const q = ramp(t, 1.3, 0.3, outCubic);
+  const shift = ramp(t, 1.3, 0.3, inOutCubic);
+  const aloneX = (1920 - LOCK_W) / 2;
+  const pairX = (1920 - (LOCK_W + Q_GAP + Q_W)) / 2;
+  const x = Math.round(aloneX + (pairX - aloneX) * shift);
+  const top = Math.round((1080 - LOCK_H) / 2);
+  return (
+    <AbsoluteFill style={{background: C.stage}}>
+      {out < 1 ? (
+        <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{fontFamily: DISPLAY, fontWeight: 500, fontSize: 220, letterSpacing: '-0.035em', color: C.ink, lineHeight: 1,
+            opacity: Math.min(inP * 1.6, 1) * (1 - out),
+            filter: inP < 0.98 ? `blur(${(1 - inP) * 6}px)` : 'none',
+            transform: `translateY(${(1 - inP) * 24}px) scale(${(1 - 0.06 * shrink) * (1 - 0.08 * out)})`}}>
+            Introducing
+          </div>
+        </AbsoluteFill>
+      ) : null}
+      <svg width={LOCK_W} height={LOCK_H} viewBox="0 0 1014.1875 256" style={{position: 'absolute', left: x, top, overflow: 'visible'}}
+        role="img" aria-label="Mirelo">
+        <g opacity={mark} transform={`translate(103 128) scale(${0.7 + 0.3 * mark}) translate(-103 -128) scale(2)`}>
+          {logo.symbol.bars.map((d, i) => <path key={i} d={d} fill={C.ink} />)}
+        </g>
+        <g opacity={word} style={{filter: word < 0.98 ? `blur(${(1 - word) * 4}px)` : 'none'}} transform={`translate(0 ${(1 - word) * 6})`}>
+          <svg x={logo.wordmark.place[0]} y={logo.wordmark.place[1]} width={logo.wordmark.place[2]} height={logo.wordmark.place[3]}
+            viewBox={logo.wordmark.viewBox} overflow="visible">
+            <path d={logo.wordmark.d} fill={C.ink} />
+          </svg>
+        </g>
+      </svg>
+      <div style={{position: 'absolute', left: Math.round(x + LOCK_W + Q_GAP), top: top + 4, height: LOCK_H, display: 'flex',
+        alignItems: 'center', fontFamily: DISPLAY, fontWeight: 500, fontSize: 92, letterSpacing: '-0.03em', whiteSpace: 'nowrap',
+        color: INACTIVE, opacity: q, transform: `translateX(${(1 - q) * 24}px)`}}>
+        How does it sound?
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const ABFilm: React.FC<{clipCheck?: boolean}> = ({clipCheck}) => {
   const starts = abStarts();
   const endAt = AB_TOTAL - AB_ENDING;
   return (
     <AbsoluteFill style={{background: C.stage}}>
+      <Sequence from={0} durationInFrames={AB_INTRO}>
+        <ClipGuard enabled={clipCheck === true} gapX={24} gapY={16}>
+          <Intro />
+        </ClipGuard>
+      </Sequence>
       {AB_CLIPS.map((c, i) => (
         <Sequence key={c.key} from={starts[i].a} durationInFrames={c.frames * 2}>
           <ClipGuard enabled={clipCheck === true} gapX={24} gapY={16}>
