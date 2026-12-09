@@ -3,3 +3,4 @@ out/
 sound/*.wav
 !sound/asmr-*.wav
 site-fetch/brand.zip
+public/ab/
