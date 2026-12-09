@@ -1,1 +1,47 @@
-{"duration": 20.0, "effects": [{"at": 0.05, "file": "asmr-air.wav", "gain_db": -14, "event": "scene breath"}, {"at": 3.317, "file": "asmr-pop.wav", "gain_db": -14, "event": "machine card pops off the floor"}, {"at": 6.017, "file": "asmr-toast.wav", "gain_db": -2, "event": "harness cards land"}, {"at": 10.183, "file": "asmr-click.wav", "gain_db": -13, "event": "Approve pressed"}, {"at": 11.667, "file": "asmr-pop.wav", "gain_db": -14, "event": "first Git row"}, {"at": 14.467, "file": "asmr-toast.wav", "gain_db": -2, "event": "automation card"}, {"at": 16.8, "file": "asmr-chime-short.wav", "gain_db": -18, "event": "logo part arrives"}]}
+{
+ "duration": 20.0,
+ "effects": [
+  {
+   "at": 0.05,
+   "file": "asmr-air.wav",
+   "gain_db": -14,
+   "event": "scene breath"
+  },
+  {
+   "at": 3.317,
+   "file": "asmr-pop.wav",
+   "gain_db": -14,
+   "event": "machine card pops off the floor"
+  },
+  {
+   "at": 6.017,
+   "file": "asmr-toast.wav",
+   "gain_db": -2,
+   "event": "harness cards land"
+  },
+  {
+   "at": 10.183,
+   "file": "asmr-click.wav",
+   "gain_db": -13,
+   "event": "Approve pressed"
+  },
+  {
+   "at": 11.667,
+   "file": "asmr-pop.wav",
+   "gain_db": -14,
+   "event": "first Git row"
+  },
+  {
+   "at": 14.467,
+   "file": "asmr-toast.wav",
+   "gain_db": -2,
+   "event": "automation card"
+  },
+  {
+   "at": 16.8,
+   "file": "asmr-chime-end.wav",
+   "gain_db": -13,
+   "event": "logo part arrives"
+  }
+ ]
+}
