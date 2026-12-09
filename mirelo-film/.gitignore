@@ -1,0 +1,5 @@
+node_modules/
+out/
+sound/*.wav
+!sound/asmr-*.wav
+site-fetch/brand.zip

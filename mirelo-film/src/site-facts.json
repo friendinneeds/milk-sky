@@ -1,0 +1,30 @@
+{
+  "source_url": "https://mirelo.ai/blog/mirelo-mcp-sound-design",
+  "captured_on": "2026-12-09",
+  "bundle_file": "blog_mirelo-mcp-sound-design.html",
+  "people": [],
+  "cases": [],
+  "stats": [
+    {"value": "32 languages", "label": "dub speech into 32 languages"}
+  ],
+  "conferences": [
+    {"date": "December 2, 2026", "caption": "Mirelo MCP now adds sound effects, music, stem separation and dubbing to Claude, ChatGPT and Cursor"}
+  ],
+  "chart_series": [],
+  "film_copy": {
+    "headline": "Mirelo MCP now adds sound effects, music, stem separation and dubbing to Claude, ChatGPT and Cursor",
+    "clients": ["Claude", "ChatGPT", "Cursor"],
+    "prompts": {
+      "sfx": "Generate a short SFX of glass breaking.",
+      "music": "Give this video a tense music bed",
+      "stems": "Split this video into clean dialogue and a separate music-and-effects track",
+      "dub": "Dub this video into Spanish"
+    },
+    "dub_detail": "in the speaker's own voice",
+    "no_key": "No API key",
+    "sign_in": "Sign in with Mirelo",
+    "cta": "Add to Claude",
+    "closing": "Sound design for any agent.",
+    "url": "mirelo.ai/mcp"
+  }
+}

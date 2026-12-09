@@ -1,0 +1,7 @@
+{
+  "name": "mirelo-tilt",
+  "displaySize": 40,
+  "style": {"strokeWidth": 1.8, "cornerRadius": 2, "cap": "round", "join": "round",
+            "signature": {"type": "tilt", "corner": "top-right", "size": 2.4}, "snap": true},
+  "icons": ["play", "check", "chat", "mic", "layers", "link", "lock", "arrow"]
+}

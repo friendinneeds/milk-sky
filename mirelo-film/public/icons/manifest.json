@@ -1,0 +1,60 @@
+{
+  "style": {
+    "name": "mirelo-tilt",
+    "displaySize": 40,
+    "snap": true,
+    "strokeWidth": 1.7999999999999998,
+    "strokePx": 3,
+    "cornerRadius": 2,
+    "cap": "round",
+    "join": "round",
+    "signature": {
+      "type": "tilt",
+      "corner": "top-right",
+      "size": 2.4
+    },
+    "accent": null
+  },
+  "icons": [
+    {
+      "name": "play",
+      "motif": "play",
+      "file": "play.svg"
+    },
+    {
+      "name": "check",
+      "motif": "check",
+      "file": "check.svg"
+    },
+    {
+      "name": "chat",
+      "motif": "chat",
+      "file": "chat.svg"
+    },
+    {
+      "name": "mic",
+      "motif": "mic",
+      "file": "mic.svg"
+    },
+    {
+      "name": "layers",
+      "motif": "layers",
+      "file": "layers.svg"
+    },
+    {
+      "name": "link",
+      "motif": "link",
+      "file": "link.svg"
+    },
+    {
+      "name": "lock",
+      "motif": "lock",
+      "file": "lock.svg"
+    },
+    {
+      "name": "arrow",
+      "motif": "arrow",
+      "file": "arrow.svg"
+    }
+  ]
+}

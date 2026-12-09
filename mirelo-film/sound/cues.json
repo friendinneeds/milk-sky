@@ -1,0 +1,60 @@
+{
+ "duration": 20.0,
+ "music": {
+  "file": "music-eq.wav",
+  "gain_db": -6,
+  "start": 0.0,
+  "fade_in": 0.3,
+  "fade_out": 1.5
+ },
+ "effects": [
+  {
+   "at": 0.05,
+   "file": "asmr-air.wav",
+   "gain_db": -14,
+   "event": "scene breath"
+  },
+  {
+   "at": 0.483,
+   "file": "asmr-pop.wav",
+   "gain_db": -14,
+   "event": "client chips pop"
+  },
+  {
+   "at": 3.383,
+   "file": "asmr-toast.wav",
+   "gain_db": -2,
+   "event": "sfx result card"
+  },
+  {
+   "at": 6.283,
+   "file": "asmr-toast.wav",
+   "gain_db": -2,
+   "event": "music result card"
+  },
+  {
+   "at": 9.183,
+   "file": "asmr-toast.wav",
+   "gain_db": -2,
+   "event": "stems result card"
+  },
+  {
+   "at": 12.083,
+   "file": "asmr-toast.wav",
+   "gain_db": -2,
+   "event": "dub result card"
+  },
+  {
+   "at": 15.583,
+   "file": "asmr-click.wav",
+   "gain_db": -13,
+   "event": "button press"
+  },
+  {
+   "at": 16.8,
+   "file": "asmr-chime-short.wav",
+   "gain_db": -18,
+   "event": "logo bar arrives"
+  }
+ ]
+}
