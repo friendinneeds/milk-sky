@@ -109,7 +109,7 @@ const ClipAB: React.FC<{clip: (typeof AB_CLIPS)[number]}> = ({clip}) => {
 const LOCK_H = 112;
 const LOCK_W = (LOCK_H * 1014.1875) / 256;
 const Q_GAP = 40;
-const Q_W = 790; // measured width of the question at 92 px
+const Q_W = 730; // measured width of the question at 92 px (rendered frame)
 const Intro: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const inP = ramp(t, -0.08, 0.45); // already arriving on frame 0
