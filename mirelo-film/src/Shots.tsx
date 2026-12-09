@@ -1,11 +1,17 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {C, DISPLAY, SANS, FPS, ramp, backOut, easeOut, copy} from './theme';
 import {Waveform, Shape} from './Waveform';
 import {Icon, IconName} from './Icons';
 
 const useT = () => useCurrentFrame() / FPS;
 const LEFT = 140;
+// Client logos exactly as mirelo.ai/mcp serves them (/marketing/...).
+const CLIENT_LOGO: Record<string, string> = {
+  Claude: 'clients/claude-symbol.svg',
+  ChatGPT: 'clients/openai.svg',
+  Cursor: 'clients/cursor-symbol.svg',
+};
 const CONTENT_W = 1640;
 
 const Heading: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
@@ -103,16 +109,18 @@ export const Opening: React.FC = () => {
     <AbsoluteFill style={{background: C.stage, alignItems: 'center', justifyContent: 'center'}}>
       <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 56, marginTop: -20}}>
         <Heading style={{fontSize: 104, textAlign: 'center'}}>Mirelo MCP adds sound to</Heading>
-        <div style={{display: 'flex', gap: 36}}>
+        <div style={{display: 'flex', gap: 28}}>
           {copy.clients.map((name, i) => {
             const p = ramp(t, chipStart(i), 0.45, backOut);
             const o = ramp(t, chipStart(i), 0.18, easeOut);
             return (
               <div key={name} style={{background: C.white, border: `2px solid ${C.hairline}`, borderRadius: 32,
-                padding: '34px 64px 40px', fontFamily: DISPLAY, fontWeight: 500, fontSize: 120, letterSpacing: '-0.03em',
+                padding: '30px 52px 30px 44px', fontFamily: DISPLAY, fontWeight: 500, fontSize: 100, letterSpacing: '-0.03em',
                 lineHeight: 1, color: C.ink, opacity: o, boxShadow: '0 14px 44px rgba(40,40,30,0.06)',
+                display: 'flex', alignItems: 'center', gap: 26,
                 transform: `translateY(${(1 - p) * 60}px) scale(${0.94 + 0.06 * p})`}}>
-                {name}
+                <Img src={staticFile(CLIENT_LOGO[name])} style={{width: 88, height: 88, objectFit: 'contain', flex: 'none'}} />
+                <span style={{paddingBottom: 8}}>{name}</span>
               </div>
             );
           })}
