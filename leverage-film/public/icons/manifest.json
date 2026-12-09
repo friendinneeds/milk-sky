@@ -1,0 +1,40 @@
+{
+  "style": {
+    "name": "leverage-dot",
+    "displaySize": 48,
+    "snap": true,
+    "strokeWidth": 1.5,
+    "strokePx": 3,
+    "cornerRadius": 3.5,
+    "cap": "round",
+    "join": "round",
+    "signature": {
+      "type": "dot",
+      "corner": "top-right",
+      "size": 1.6
+    },
+    "accent": null
+  },
+  "icons": [
+    {
+      "name": "check",
+      "motif": "check",
+      "file": "check.svg"
+    },
+    {
+      "name": "clock",
+      "motif": "clock",
+      "file": "clock.svg"
+    },
+    {
+      "name": "lock",
+      "motif": "lock",
+      "file": "lock.svg"
+    },
+    {
+      "name": "arrow",
+      "motif": "arrow",
+      "file": "arrow.svg"
+    }
+  ]
+}

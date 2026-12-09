@@ -1,0 +1,2764 @@
+/* leverage computer — shared stylesheet.
+   The site is set like a manual: one column of text, mono labels in the left
+   margin, numbered sections and figures. */
+
+@font-face {
+	font-family: "Leverage Press";
+	src: url("/assets/leverage-press-medium.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+}
+
+:root {
+	--bg: #f3eee4;
+	--fg: #2a241c;
+	--dim: #7a7064;
+	--faint: #a39a8c;
+	--ok: #2f7a3e;
+	--err: #a12b2b;
+	/* Derived from the theme, so every theme gets a quiet hairline. */
+	--rule: color-mix(in oklab, var(--fg) 12%, var(--bg));
+	--wash: color-mix(in oklab, var(--fg) 4%, var(--bg));
+	--sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+	--mono:
+		"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--ease: cubic-bezier(0.23, 1, 0.32, 1);
+	--page: 1200px;
+	--column: 720px;
+	--gutter: clamp(20px, 4vw, 48px);
+	--head: 64px;
+}
+
+/* The site is light by default. A theme picked on the command line sets data-theme. */
+
+[data-theme="light"] {
+	--bg: #f3eee4;
+	--fg: #2a241c;
+	--dim: #7a7064;
+	--faint: #a39a8c;
+}
+
+[data-theme="dark"] {
+	--bg: #0b0c0e;
+	--fg: #e7e7e3;
+	--dim: #8f8f94;
+	--faint: #5b5b60;
+	--ok: #3fcf6f;
+	--err: #e06a55;
+}
+
+/* editor-grade themes — bg/fg/dim/faint mapped from each palette's
+   canonical editor colors; ok/err from its green/red. */
+
+[data-theme="cursor"] {
+	--bg: #141414;
+	--fg: #d8d8d3;
+	--dim: #85857f;
+	--faint: #4d4d49;
+	--ok: #7fbf8f;
+	--err: #e0655c;
+}
+
+[data-theme="tokyo"] {
+	--bg: #1a1b26;
+	--fg: #c0caf5;
+	--dim: #737aa2;
+	--faint: #3b4261;
+	--ok: #9ece6a;
+	--err: #f7768e;
+}
+
+[data-theme="nord"] {
+	--bg: #2e3440;
+	--fg: #d8dee9;
+	--dim: #8b93a5;
+	--faint: #4c566a;
+	--ok: #a3be8c;
+	--err: #bf616a;
+}
+
+[data-theme="gruvbox"] {
+	--bg: #282828;
+	--fg: #ebdbb2;
+	--dim: #a89984;
+	--faint: #665c54;
+	--ok: #b8bb26;
+	--err: #fb4934;
+}
+
+[data-theme="catppuccin"] {
+	--bg: #1e1e2e;
+	--fg: #cdd6f4;
+	--dim: #9399b2;
+	--faint: #585b70;
+	--ok: #a6e3a1;
+	--err: #f38ba8;
+}
+
+[data-theme="dracula"] {
+	--bg: #282a36;
+	--fg: #f8f8f2;
+	--dim: #8b96c5;
+	--faint: #44475a;
+	--ok: #50fa7b;
+	--err: #ff5555;
+}
+
+[data-theme="one-dark"] {
+	--bg: #282c34;
+	--fg: #abb2bf;
+	--dim: #7f848e;
+	--faint: #3e4451;
+	--ok: #98c379;
+	--err: #e06c75;
+}
+
+[data-theme="solarized"] {
+	--bg: #002b36;
+	--fg: #93a1a1;
+	--dim: #657b83;
+	--faint: #586e75;
+	--ok: #859900;
+	--err: #dc322f;
+}
+
+[data-theme="rose-pine"] {
+	--bg: #191724;
+	--fg: #e0def4;
+	--dim: #908caa;
+	--faint: #6e6a86;
+	--ok: #9ccfd8;
+	--err: #eb6f92;
+}
+
+[data-theme="vesper"] {
+	--bg: #101010;
+	--fg: #e6e6e1;
+	--dim: #8b8b85;
+	--faint: #3c3c3a;
+	--ok: #99ffe4;
+	--err: #ff8080;
+}
+
+[data-theme="github"] {
+	--bg: #0d1117;
+	--fg: #c9d1d9;
+	--dim: #8b949e;
+	--faint: #30363d;
+	--ok: #3fb950;
+	--err: #f85149;
+}
+
+/* ── base ──────────────────────────────────────────── */
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+html {
+	background: var(--bg);
+	scroll-padding-top: calc(var(--head) + 24px);
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	background: var(--bg);
+	color: var(--fg);
+	font: 400 17px / 1.6 var(--sans);
+	font-optical-sizing: auto;
+	margin: 0;
+	overflow-x: clip;
+	-webkit-font-smoothing: antialiased;
+	transition:
+		background 0.25s ease,
+		color 0.25s ease;
+}
+
+/* Every page is one column. Only product screens are wider. */
+main {
+	width: min(var(--column), 100% - 2 * var(--gutter));
+	margin: 0 auto;
+	padding: calc(var(--head) + clamp(40px, 8vh, 88px)) 0 clamp(40px, 6vw, 80px);
+	/* A short page keeps the footer near the bottom of the screen. */
+	min-height: 82vh;
+}
+
+/* The page settles in one block at a time. */
+main > *,
+.hero > * {
+	animation: settle 900ms var(--ease) both;
+}
+.hero > *:nth-child(2) {
+	animation-delay: 60ms;
+}
+.hero > *:nth-child(3) {
+	animation-delay: 120ms;
+}
+.hero > *:nth-child(n + 4) {
+	animation-delay: 180ms;
+}
+main > *:nth-child(n + 2) {
+	animation-delay: 240ms;
+}
+
+@keyframes settle {
+	from {
+		opacity: 0;
+		translate: 0 8px;
+	}
+}
+
+::selection {
+	background: color-mix(in oklab, var(--fg) 14%, transparent);
+}
+
+p {
+	margin: 0 0 1.25em;
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-decoration-color: color-mix(in oklab, var(--fg) 30%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	transition:
+		text-decoration-color 200ms ease,
+		color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	a:hover {
+		text-decoration-color: currentColor;
+	}
+}
+
+:focus-visible {
+	outline: 1px dashed var(--fg);
+	outline-offset: 3px;
+}
+
+pre {
+	margin: 0;
+	white-space: pre-wrap;
+}
+
+code,
+pre,
+kbd {
+	font-family: var(--mono);
+	font-size: 0.82em;
+}
+
+pre code {
+	font-size: inherit;
+}
+
+/* ── type ──────────────────────────────────────────── */
+
+/* The whole site uses four sizes: title, heading, text and label. */
+
+h1,
+h2,
+.brand-name {
+	font-family: "Leverage Press", var(--sans);
+}
+
+h1,
+h2,
+h3 {
+	margin: 0;
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+/* Title: one per page. */
+h1 {
+	font-size: clamp(30px, 3.6vw, 42px);
+	line-height: 1.1;
+	letter-spacing: -0.035em;
+}
+
+/* Heading: one per section. */
+h2,
+.lede {
+	font-size: clamp(19px, 1.8vw, 22px);
+	line-height: 1.4;
+	letter-spacing: -0.018em;
+}
+
+h3 {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+/* The opening text of a page, in the heading size. */
+.lede {
+	margin: 0;
+	color: var(--dim);
+}
+
+.lede + .lede {
+	margin-top: 0.7em;
+}
+
+.lede strong,
+.lede b {
+	font-weight: 400;
+	color: var(--fg);
+}
+
+/* Label: a small mono line that names a section, a number or a date. */
+.eyebrow {
+	display: block;
+	margin: 0 0 12px;
+	font: 500 12px / 1.4 var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.eyebrow a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* On a wide screen the label hangs in the left margin, next to its first line. */
+@media (min-width: 1080px) {
+	.hero,
+	.sec {
+		position: relative;
+	}
+
+	.hero > .eyebrow:first-child,
+	.sec > .eyebrow:first-child {
+		position: absolute;
+		right: calc(100% + 36px);
+		width: 136px;
+		margin: 0;
+		text-align: right;
+	}
+
+	.hero > .eyebrow:first-child {
+		top: 22px;
+	}
+
+	.sec > .eyebrow:first-child {
+		top: 61px;
+	}
+}
+
+/* A block cursor after the homepage title. */
+.cursor {
+	display: inline-block;
+	width: 0.42em;
+	height: 0.82em;
+	margin-left: 0.12em;
+	background: var(--fg);
+	vertical-align: -0.04em;
+	animation: blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+	50% {
+		background: transparent;
+	}
+}
+
+.dim {
+	color: var(--dim);
+}
+
+.small {
+	font-size: 14px;
+	color: var(--dim);
+}
+
+/* ── page head ─────────────────────────────────────── */
+
+.hero {
+	padding-bottom: clamp(40px, 5vw, 56px);
+}
+
+.hero h1 {
+	margin-bottom: 14px;
+}
+
+.hero .cta-row {
+	margin-top: 28px;
+}
+
+/* ── links & buttons ───────────────────────────────── */
+
+.arr {
+	display: inline-block;
+	transition: transform 200ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.alink:hover .arr,
+	.btn:hover .arr {
+		transform: translateX(4px);
+	}
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--fg);
+	color: var(--bg);
+	font: 500 13px var(--mono);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		transform 160ms var(--ease),
+		opacity 200ms ease,
+		border-color 200ms ease,
+		color 200ms ease;
+}
+
+.btn:active {
+	transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn:hover {
+		opacity: 0.86;
+	}
+}
+
+.btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* The second choice next to a filled button. */
+.btn-quiet {
+	background: transparent;
+	border: 1px solid var(--rule);
+	color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn-quiet:hover {
+		opacity: 1;
+		border-color: var(--fg);
+	}
+}
+
+.btn-note {
+	margin: 0;
+	color: var(--dim);
+	font-size: 15px;
+}
+
+.cta-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 18px;
+}
+
+.alink {
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alink span:first-child {
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklab, var(--fg) 30%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+/* ── sections ──────────────────────────────────────── */
+
+/* Every section has the same parts: a hairline, a label, a heading, the content. */
+.sec {
+	padding: clamp(36px, 5vw, 52px) 0;
+	border-top: 1px solid var(--rule);
+}
+
+.sec > h2 {
+	margin-bottom: 18px;
+}
+
+.sec > :last-child,
+.sec > .prose > :last-child {
+	margin-bottom: 0;
+}
+
+/* Lists read as the dashes of a note. */
+.list,
+.prose ul {
+	margin: 0 0 1.25em;
+	padding: 0;
+	list-style: none;
+}
+
+.list li,
+.prose ul li {
+	position: relative;
+	margin: 0 0 0.5em;
+	padding-left: 1.5em;
+	text-wrap: pretty;
+}
+
+.list li::before,
+.prose ul li::before {
+	content: "—";
+	position: absolute;
+	left: 0;
+	color: var(--faint);
+}
+
+/* A numbered list has the same shape. Its numbers are small mono labels. */
+.prose ol {
+	margin: 0 0 1.25em;
+	padding: 0;
+	list-style: none;
+	counter-reset: item;
+}
+
+.prose ol li {
+	position: relative;
+	margin: 0 0 0.5em;
+	padding-left: 1.5em;
+	text-wrap: pretty;
+	counter-increment: item;
+}
+
+.prose ol li::before {
+	content: counter(item, decimal-leading-zero);
+	position: absolute;
+	left: 0;
+	top: 0.5em;
+	font: 500 11px var(--mono);
+	letter-spacing: 0.04em;
+	color: var(--dim);
+}
+
+.prose li strong {
+	font-weight: 500;
+}
+
+.prose h3 {
+	margin: 1.8em 0 0.5em;
+}
+
+.prose p strong {
+	font-weight: 500;
+}
+
+/* A line that stands apart from the text around it. */
+.quote {
+	margin: 1.6em 0;
+	padding-left: 18px;
+	border-left: 1px solid var(--fg);
+	font-weight: 500;
+}
+
+/* ── contents ──────────────────────────────────────── */
+
+/* A table of contents: number, name, a row of dots, a few words. */
+.index {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.index a {
+	display: flex;
+	align-items: baseline;
+	padding: 5px 0;
+	text-decoration: none;
+}
+
+.index .n {
+	flex: none;
+	width: 3.4em;
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	color: var(--dim);
+}
+
+.index .t {
+	display: flex;
+	flex: 1;
+	align-items: baseline;
+	min-width: 0;
+	font-weight: 500;
+}
+
+.index .t::after {
+	content: "";
+	flex: 1;
+	min-width: 24px;
+	margin: 0 12px;
+	border-bottom: 1px dotted var(--faint);
+	translate: 0 -0.28em;
+	transition: border-color 200ms ease;
+}
+
+.index .d {
+	color: var(--dim);
+	transition: color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.index a:hover .t::after {
+		border-bottom-color: var(--fg);
+	}
+
+	.index a:hover .d {
+		color: var(--fg);
+	}
+}
+
+@media (max-width: 600px) {
+	.index a {
+		flex-wrap: wrap;
+		padding: 8px 0;
+	}
+
+	.index .t::after {
+		display: none;
+	}
+
+	.index .d {
+		flex-basis: 100%;
+		padding-left: 30px;
+	}
+
+	.index .n {
+		width: 30px;
+	}
+}
+
+/* A row with a full sentence: the dots lead to an arrow, the sentence sits below. */
+.index.long a {
+	flex-wrap: wrap;
+	padding: 10px 0;
+}
+
+.index.long .arr {
+	color: var(--dim);
+}
+
+.index.long .d {
+	flex-basis: 100%;
+	padding-left: 30px;
+}
+
+.index.long .n {
+	width: 30px;
+}
+
+.index.long .t::after {
+	display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.index.long a:hover .arr {
+		color: var(--fg);
+		transform: translateX(4px);
+	}
+}
+
+/* The foot of a chapter turns the page. The arrow keys do the same. */
+.pager {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: baseline;
+	gap: 16px;
+	padding: 28px 0;
+	border-top: 1px solid var(--rule);
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.pager a {
+	color: var(--fg);
+	text-decoration: none;
+}
+
+.pager a[rel="next"] {
+	grid-column: 3;
+	text-align: right;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.pager a[rel="next"]:hover .arr {
+		transform: translateX(4px);
+	}
+
+	.pager a[rel="prev"]:hover .arr {
+		transform: translateX(-4px);
+	}
+}
+
+@media (max-width: 600px) {
+	.pager-at {
+		display: none;
+	}
+
+	.pager {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.pager a[rel="next"] {
+		grid-column: 2;
+	}
+}
+
+/* ── concept figures ───────────────────────────────── */
+
+/* A figure can pass the column on a wide display. */
+.shot {
+	--shot-w: 1120px;
+	margin: 0 0 clamp(40px, 5vw, 56px);
+}
+
+.sec .shot {
+	margin: 28px 0;
+}
+
+/* visuals.js draws the figure on a canvas for the size of this frame. */
+.viz-frame {
+	position: relative;
+	display: block;
+	width: min(var(--shot-w), 100vw - 2 * var(--gutter));
+	margin-left: calc(50% - min(var(--shot-w) / 2, 50vw - var(--gutter)));
+	aspect-ratio: 2.15 / 1;
+	overflow: hidden;
+	border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
+	border-radius: 14px;
+	background: radial-gradient(
+		120% 90% at 50% 0%,
+		color-mix(in oklab, var(--fg) 2%, var(--bg)),
+		var(--wash)
+	);
+}
+
+@media (max-width: 600px) {
+	.viz-frame {
+		aspect-ratio: 4 / 5;
+	}
+}
+
+.viz-frame canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* The computer figure says whether it is awake or asleep. */
+.viz-frame .viz-state {
+	position: absolute;
+	left: 24px;
+	bottom: 18px;
+	font: 500 10px var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #e2581a;
+}
+
+.viz-frame .viz-state::before {
+	content: "";
+	display: inline-block;
+	width: 5px;
+	height: 5px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: 1px;
+}
+
+.viz-frame .viz-state.is-asleep {
+	color: var(--faint);
+}
+
+.site-index-shot .viz-state {
+	display: none;
+}
+
+.shot figcaption,
+.converge figcaption {
+	margin-top: 14px;
+	font: 400 12px / 1.55 var(--mono);
+	color: var(--dim);
+}
+
+/* Figures are numbered down the page. */
+main {
+	counter-reset: fig;
+}
+
+.shot:has(figcaption),
+.converge {
+	counter-increment: fig;
+}
+
+.shot figcaption::before,
+.converge figcaption::before {
+	content: "Fig. " counter(fig) " — ";
+	color: var(--faint);
+}
+
+/* ── tables, questions ─────────────────────────────── */
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+th,
+td {
+	padding: 13px 20px 13px 0;
+	border-top: 1px solid var(--rule);
+	text-align: left;
+	vertical-align: top;
+}
+
+th {
+	font-weight: 500;
+}
+
+tr:first-child > th,
+tr:first-child > td {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.spec th {
+	width: 10em;
+}
+
+.spec td {
+	padding-right: 0;
+}
+
+.spec .note {
+	display: block;
+	color: var(--dim);
+}
+
+@media (max-width: 560px) {
+	.spec th,
+	.spec td {
+		display: block;
+		width: auto;
+		padding-right: 0;
+	}
+
+	.spec td {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.spec th {
+		padding-bottom: 2px;
+	}
+}
+
+.faq {
+	margin: 0;
+}
+
+.faq dt {
+	margin-top: 18px;
+	font-weight: 500;
+}
+
+.faq dt:first-child {
+	margin-top: 0;
+}
+
+.faq dd {
+	margin: 2px 0 0;
+	color: var(--dim);
+}
+
+/* ── thesis parts ──────────────────────────────────── */
+
+/* An essay reads as one piece. It has no rules and no labels between its parts,
+   one text size, and a short line. */
+.essay {
+	padding-bottom: clamp(36px, 5vw, 52px);
+}
+
+.essay > * {
+	max-width: 38em;
+}
+
+.essay > .converge {
+	max-width: none;
+}
+
+/* A part opens with one line in the text size. Only its weight sets it apart. */
+.essay h2 {
+	margin: 2.8em 0 0.6em;
+	font-size: inherit;
+	line-height: inherit;
+	letter-spacing: 0;
+}
+
+.essay > h2:first-child {
+	margin-top: 0;
+}
+
+.essay .quote {
+	font-weight: 400;
+}
+
+.essay h3.eyebrow {
+	margin: 36px 0 12px;
+}
+
+/* Today on the left: ten places, and an arc for every pair of them.
+   Leverage on the right: one ring, where each kind of work leads to the next. */
+.converge {
+	margin: 36px 0;
+}
+
+.converge-in {
+	display: grid;
+	grid-template-columns: max-content 130px minmax(24px, 1fr) 320px;
+	grid-template-rows: auto 280px;
+	column-gap: 12px;
+}
+
+.converge-in > .eyebrow {
+	grid-row: 1;
+	grid-column: 1;
+	margin-bottom: 8px;
+}
+
+.converge-in > .eyebrow ~ .eyebrow {
+	grid-column: 4;
+	text-align: center;
+}
+
+.converge .converge-from {
+	grid-column: 1;
+	grid-row: 2;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The list is plain rows. It takes no dash from the text around it. */
+.converge .converge-from li {
+	margin: 0;
+	padding-left: 0;
+	font-size: 15px;
+	line-height: 28px;
+	color: var(--dim);
+	text-wrap: nowrap;
+}
+
+.converge .converge-from li::before {
+	content: none;
+}
+
+/* Each arc joins the middles of two rows, so the rows and the arcs share one height. */
+.converge-arcs {
+	grid-column: 2;
+	grid-row: 2;
+	overflow: visible;
+}
+
+/* One dotted line runs from the outer arc to the ring. */
+.converge-lead {
+	grid-column: 3;
+	grid-row: 2;
+	align-self: center;
+	width: calc(100% + 88px);
+	height: 2px;
+	margin: 0 -76px 0 -12px;
+	overflow: visible;
+}
+
+/* The arcs are thin and many, so the tangle shows as one soft shape. */
+.converge-arcs path {
+	fill: none;
+	stroke: color-mix(in oklab, var(--fg) 34%, transparent);
+	stroke-width: 0.75;
+}
+
+.converge-lead path {
+	fill: none;
+	stroke: var(--dim);
+	stroke-width: 1.2;
+	stroke-dasharray: 0.1 5;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+}
+
+/* The ring's middle sits on the middle row of the list. */
+.converge-ring {
+	grid-column: 4;
+	grid-row: 2;
+	margin-top: 8px;
+	overflow: visible;
+}
+
+.converge-ring .ring-line {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 1.2;
+	stroke-dasharray: 567;
+}
+
+.converge-ring .ring-arrow {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 1.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.converge-ring .ring-stop {
+	fill: var(--bg);
+	stroke: var(--fg);
+	stroke-width: 1.2;
+}
+
+.converge-ring .ring-turn {
+	fill: var(--fg);
+}
+
+.converge-ring text {
+	font: 400 14px var(--sans);
+	fill: var(--dim);
+}
+
+.converge-ring .ring-one {
+	font-size: 20px;
+	font-weight: 500;
+	letter-spacing: -0.018em;
+	fill: var(--fg);
+}
+
+/* The figure plays once, as soon as the page opens: the arcs, the line, the ring, its words. */
+.converge .converge-from li {
+	animation: converge-settle 700ms ease calc(700ms + var(--i) * 45ms) both;
+}
+
+.converge-arcs {
+	animation: converge-wipe 1100ms var(--ease) both;
+}
+
+.converge-lead {
+	animation: converge-wipe 500ms ease 800ms both;
+}
+
+.converge-ring .ring-line {
+	animation: converge-draw 1100ms var(--ease) 1300ms both;
+}
+
+.converge-ring .ring-in {
+	animation: fade 700ms ease 2100ms both;
+}
+
+@keyframes converge-settle {
+	from {
+		color: var(--fg);
+	}
+}
+
+@keyframes converge-wipe {
+	from {
+		clip-path: inset(-4px 100% -4px 0);
+	}
+	to {
+		clip-path: inset(-4px -4px -4px 0);
+	}
+}
+
+@keyframes converge-draw {
+	from {
+		stroke-dashoffset: 567;
+	}
+}
+
+/* On a narrow screen the ring sits under the list. */
+@media (max-width: 700px) {
+	.converge-in {
+		grid-template-columns: max-content 130px;
+		grid-template-rows: auto 280px auto auto;
+		justify-content: start;
+	}
+
+	.converge-lead {
+		display: none;
+	}
+
+	.converge-in > .eyebrow ~ .eyebrow {
+		grid-row: 3;
+		grid-column: 1 / -1;
+		margin-top: 28px;
+		text-align: left;
+	}
+
+	.converge-ring {
+		grid-row: 4;
+		grid-column: 1 / -1;
+		margin: 0 0 0 -20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.converge .converge-from li,
+	.converge-arcs,
+	.converge-lead,
+	.converge-ring .ring-line,
+	.converge-ring .ring-in {
+		animation: none;
+	}
+
+	.converge-ring .ring-turn {
+		display: none;
+	}
+}
+
+/* A line under the header grows as a long page is read. */
+.progress {
+	position: fixed;
+	top: calc(var(--head) - 1px);
+	left: 0;
+	right: 0;
+	z-index: 41;
+	height: 1px;
+	background: var(--fg);
+	transform: scaleX(0);
+	transform-origin: left;
+	pointer-events: none;
+}
+
+/* Links to the parts of a long page. */
+.toc {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 24px;
+	margin: 24px 0 0;
+}
+
+.toc a {
+	color: var(--dim);
+	text-decoration: none;
+}
+
+.toc a:hover {
+	color: var(--fg);
+}
+
+/* ── code ──────────────────────────────────────────── */
+
+.code-wrap {
+	position: relative;
+	margin: 0 0 1.25em;
+}
+
+.code {
+	margin: 0;
+	padding: 18px 20px;
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	background: var(--wash);
+	white-space: pre;
+	overflow-x: auto;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.code.wrap {
+	padding-right: 84px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.copy {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	padding: 3px 10px;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	background: var(--bg);
+	font: 400 11px var(--mono);
+	color: var(--dim);
+	cursor: pointer;
+	transition:
+		color 160ms ease,
+		border-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.copy:hover {
+		color: var(--fg);
+		border-color: var(--fg);
+	}
+}
+
+html:not(.js) [data-copy] {
+	display: none;
+}
+
+/* ── forms ─────────────────────────────────────────── */
+
+.field {
+	margin-bottom: 28px;
+}
+
+.field-label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+.field-label .ps {
+	margin: 0 6px 0 0;
+	font-weight: 400;
+	color: var(--dim);
+}
+
+.field-hint {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 15px;
+	color: var(--dim);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+select {
+	width: 100%;
+	padding: 8px 0;
+	border: none;
+	border-bottom: 1px solid var(--rule);
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	color: var(--fg);
+	font: 400 17px var(--sans);
+	caret-color: var(--fg);
+	transition: border-color 0.15s ease;
+}
+
+textarea {
+	width: 100%;
+	min-height: 128px;
+	padding: 12px 14px;
+	border: 1px solid var(--rule);
+	border-radius: 12px;
+	outline: none;
+	background: transparent;
+	color: var(--fg);
+	font: 400 17px / 1.6 var(--sans);
+	resize: vertical;
+	caret-color: var(--fg);
+	transition: border-color 0.15s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: var(--fg);
+}
+
+input:focus-visible,
+textarea:focus-visible {
+	outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+	color: var(--faint);
+}
+
+.req {
+	margin-left: 4px;
+	font-weight: 400;
+	color: var(--faint);
+}
+
+.success {
+	color: var(--ok);
+}
+
+.error {
+	color: var(--err);
+}
+
+/* ── site header ───────────────────────────────────── */
+
+.site-header {
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 40;
+	height: var(--head);
+	border-bottom: 1px solid transparent;
+	background: color-mix(in oklab, var(--bg) 84%, transparent);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	animation: fade 600ms ease both;
+	transition: border-color 240ms ease;
+}
+
+/* The line appears when the page moves under the header. */
+.scrolled .site-header {
+	border-bottom-color: var(--rule);
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+.site-header-in {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	width: min(var(--page), 100% - 2 * var(--gutter));
+	height: 100%;
+	margin: 0 auto;
+}
+
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--fg);
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	text-decoration: none;
+}
+
+.brand-name {
+	white-space: nowrap;
+}
+
+/* A phone stacks the name, as the lockup does. */
+@media (max-width: 600px) {
+	.site-header .brand-name {
+		display: flex;
+		flex-direction: column;
+		font-size: 14px;
+		line-height: 1.05;
+	}
+}
+
+.lockup {
+	flex: none;
+	display: inline-block;
+	width: 24px;
+	height: 24px;
+	background-color: currentColor;
+	mask: url("/brand/mark.svg") center / contain no-repeat;
+}
+
+/* Where you are, next to the name. */
+.crumb {
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dim);
+	white-space: nowrap;
+}
+
+.crumb:empty {
+	display: none;
+}
+
+/* The page head already names the page. The header names it after a scroll. */
+.crumb {
+	opacity: 0;
+	transition: opacity 240ms ease;
+}
+
+.scrolled .crumb {
+	opacity: 1;
+}
+
+.crumb::before {
+	content: "/";
+	margin-right: 10px;
+	color: var(--faint);
+}
+
+.site-nav {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+}
+
+.site-nav a,
+.site-nav button {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 34px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--dim);
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		color 160ms ease,
+		background 160ms ease;
+}
+
+.site-nav [aria-current="page"],
+.site-nav [aria-expanded="true"] {
+	color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.site-nav a:hover,
+	.site-nav button:hover {
+		color: var(--fg);
+		background: color-mix(in oklab, var(--fg) 6%, transparent);
+	}
+}
+
+.site-nav kbd {
+	padding: 0 5px;
+	border: 1px solid var(--rule);
+	border-radius: 4px;
+	font-size: 11px;
+	line-height: 16px;
+	color: var(--dim);
+}
+
+.site-header .btn {
+	height: 34px;
+	margin-left: 8px;
+	padding: 0 14px;
+	gap: 8px;
+	font-size: 12px;
+}
+
+/* Sign in sits next to the main button, as its quiet twin. */
+.site-header .signin {
+	margin-right: -20px;
+}
+
+/* On a wide screen the page links sit in the middle of the header. */
+@media (min-width: 901px) {
+	.site-header-in {
+		position: relative;
+	}
+
+	.site-nav {
+		position: absolute;
+		left: 50%;
+		translate: -50% 0;
+		margin-left: 0;
+	}
+
+	.site-header .signin {
+		margin-left: auto;
+	}
+}
+
+/* The page name needs the room that the middle links now take. */
+@media (min-width: 901px) and (max-width: 1239px) {
+	.crumb {
+		display: none;
+	}
+}
+
+@media (max-width: 900px) {
+	.site-header .signin {
+		display: none;
+	}
+}
+
+/* Two short lines. They cross when the index is open. */
+.menu-icon {
+	position: relative;
+	width: 16px;
+	height: 8px;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 1.5px;
+	border-radius: 1px;
+	background: currentColor;
+	transition:
+		rotate 260ms var(--ease),
+		top 260ms var(--ease),
+		bottom 260ms var(--ease);
+}
+
+.menu-icon::before {
+	top: 0;
+}
+
+.menu-icon::after {
+	bottom: 0;
+}
+
+.index-open .menu-icon::before {
+	top: 3.25px;
+	rotate: 45deg;
+}
+
+.index-open .menu-icon::after {
+	bottom: 3.25px;
+	rotate: -45deg;
+}
+
+@media (max-width: 900px) {
+	.site-nav .wide,
+	.site-nav kbd,
+	.crumb {
+		display: none;
+	}
+
+	.site-nav .index-toggle {
+		width: 36px;
+		height: 34px;
+		padding: 0;
+		justify-content: center;
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+	}
+
+	.site-nav .index-toggle span:not(.menu-icon) {
+		display: none;
+	}
+
+	/* A phone keeps the button, next to the index button. */
+	.site-header-in {
+		gap: 8px;
+	}
+
+	.site-nav {
+		order: 2;
+		margin-left: 0;
+	}
+
+	.site-header .btn {
+		order: 1;
+		margin: 0 0 0 auto;
+	}
+}
+
+/* ── site index ────────────────────────────────────── */
+
+/* The whole site on one screen: large numbered pages and a live preview. */
+.site-index {
+	position: fixed;
+	inset: 0;
+	z-index: 39;
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	grid-template-rows: minmax(0, 1fr) auto;
+	column-gap: clamp(32px, 6vw, 96px);
+	padding: calc(var(--head) + clamp(16px, 4vh, 48px))
+		max(var(--gutter), calc(50% - var(--page) / 2)) clamp(16px, 3vh, 32px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--bg);
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 180ms ease,
+		visibility 0s linear 180ms;
+}
+
+.index-open .site-index {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 240ms var(--ease);
+}
+
+.index-open,
+.index-open body {
+	overflow: hidden;
+}
+
+/* The header stays above the open index and loses its glass. */
+.index-open .site-header {
+	border-bottom-color: transparent;
+	background: var(--bg);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.site-index-label {
+	margin: 0 0 clamp(8px, 1.6vh, 16px);
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.site-index ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-index-main a {
+	display: flex;
+	align-items: baseline;
+	padding: clamp(3px, 0.9vh, 8px) 0;
+	font-size: clamp(22px, 3.8vh, 32px);
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+	text-decoration: none;
+	transition: color 200ms ease;
+}
+
+.site-index-main .n {
+	flex: none;
+	width: 3.6em;
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	color: var(--dim);
+}
+
+.site-index-main .t {
+	display: flex;
+	flex: 1;
+	align-items: baseline;
+	min-width: 0;
+	font-weight: 500;
+}
+
+.site-index-main .t::after {
+	content: "";
+	flex: 1;
+	min-width: 24px;
+	margin: 0 14px;
+	border-bottom: 1px dotted var(--faint);
+	translate: 0 -0.28em;
+}
+
+.site-index-main .d {
+	font-size: 17px;
+	letter-spacing: 0;
+	color: var(--dim);
+}
+
+/* The active row is the focus mark. */
+.site-index-main a:focus-visible {
+	outline: none;
+}
+
+/* The other pages step back when one page takes focus. */
+.site-index-main.has-active a {
+	color: var(--faint);
+}
+
+.site-index-main.has-active a.active {
+	color: var(--fg);
+}
+
+.site-index-main a.active .t::after {
+	border-bottom-color: var(--fg);
+}
+
+.site-index-main a[aria-current="page"] .n::after {
+	content: " ●";
+	color: var(--fg);
+}
+
+.site-index.is-open li {
+	animation: settle 620ms var(--ease) both;
+	animation-delay: calc(var(--i) * 26ms);
+}
+
+.site-index-side {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 24px;
+	min-height: 0;
+}
+
+.site-index-preview {
+	display: grid;
+	align-content: start;
+	gap: 16px;
+}
+
+.site-index-shot {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	max-height: 34vh;
+	overflow: hidden;
+	border: 1px solid color-mix(in oklab, var(--fg) 14%, transparent);
+	border-radius: 12px;
+	background: var(--wash);
+}
+
+.site-index-shot > * {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: top left;
+	opacity: 0;
+	transition: opacity 260ms ease;
+}
+
+.site-index-shot > .show {
+	opacity: 1;
+}
+
+.site-index-shot > .viz-frame {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	aspect-ratio: auto;
+}
+
+.site-index-title {
+	margin: 0;
+	font: 400 12px / 1.55 var(--mono);
+	color: var(--dim);
+}
+
+.site-index-text {
+	max-width: 30em;
+	margin: 8px 0 0;
+	color: var(--dim);
+	text-wrap: pretty;
+}
+
+.site-index-more {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 24px;
+}
+
+.site-index-more a {
+	display: inline-block;
+	padding: 3px 0;
+	color: var(--dim);
+	text-decoration: none;
+	transition: color 160ms ease;
+}
+
+.site-index-more a[aria-current="page"],
+.site-index-more a:hover,
+.site-index-more a:focus-visible {
+	color: var(--fg);
+}
+
+.site-index-foot {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin-top: clamp(16px, 3vh, 32px);
+	padding-top: 16px;
+	border-top: 1px solid var(--rule);
+	font: 400 12px var(--mono);
+	color: var(--dim);
+}
+
+.site-index-foot kbd {
+	margin-right: 4px;
+	padding: 0 5px;
+	border: 1px solid var(--rule);
+	border-radius: 4px;
+	font-size: 11px;
+}
+
+.site-index-foot span + span {
+	margin-left: 14px;
+}
+
+.site-index-foot a {
+	color: var(--dim);
+	text-decoration: none;
+}
+
+.site-index-foot a:hover {
+	color: var(--fg);
+}
+
+@media (max-width: 900px) {
+	.site-index {
+		display: block;
+		padding-top: calc(var(--head) + 20px);
+		padding-bottom: max(24px, env(safe-area-inset-bottom));
+	}
+
+	.site-index-preview,
+	.site-index-keys {
+		display: none;
+	}
+
+	.site-index .site-index-main {
+		margin-bottom: 36px;
+	}
+
+	.site-index-main a {
+		padding: 6px 0;
+		font-size: 24px;
+	}
+
+	.site-index-main .t::after,
+	.site-index-main .d {
+		display: none;
+	}
+
+	.site-index-main.has-active a {
+		color: var(--fg);
+	}
+
+	.site-index-foot {
+		margin-top: 36px;
+	}
+}
+
+/* ── site footer ───────────────────────────────────── */
+
+.site-footer {
+	width: min(var(--page), 100% - 2 * var(--gutter));
+	margin: 0 auto;
+	padding: clamp(40px, 5.6vw, 72px) 0 32px;
+	border-top: 1px solid var(--rule);
+}
+
+.site-footer-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 40px 24px;
+}
+
+.site-footer-brand {
+	grid-column: 1 / span 5;
+}
+
+.site-footer-brand p {
+	margin: 14px 0 0;
+	color: var(--dim);
+}
+
+.site-footer nav {
+	grid-column: span 2;
+}
+
+.site-footer nav:first-of-type {
+	grid-column: 6 / span 3;
+}
+
+.site-footer h2 {
+	margin: 0 0 14px;
+	font: 500 12px var(--mono);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.site-footer ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer li a {
+	display: inline-block;
+	padding: 4px 0;
+	font-size: 16px;
+	text-decoration: none;
+	transition: color 160ms ease;
+}
+
+.site-footer li a:hover {
+	color: var(--dim);
+}
+
+.site-footer-base {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 24px;
+	margin-top: clamp(40px, 6vw, 80px);
+	font: 400 12px var(--mono);
+	color: var(--dim);
+}
+
+.site-footer-base a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.site-footer-base a:hover {
+	color: var(--fg);
+}
+
+.site-footer-base kbd {
+	padding: 0 5px;
+	border: 1px solid var(--rule);
+	border-radius: 4px;
+	font-size: 11px;
+}
+
+@media (max-width: 860px) {
+	.site-footer-brand,
+	.site-footer nav:first-of-type {
+		grid-column: 1 / -1;
+	}
+
+	.site-footer nav {
+		grid-column: span 6;
+	}
+
+	.site-footer .hint {
+		display: none;
+	}
+}
+
+/* ── command palette ───────────────────────────────── */
+
+.palette {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 50;
+	padding: 12px max(var(--gutter), calc(50% - var(--page) / 2)) 14px;
+	border-top: 1px solid var(--rule);
+	background: var(--bg);
+	font: 400 13px var(--mono);
+	transform: translateY(101%);
+	transition: transform 0.22s var(--ease);
+}
+
+.palette.open {
+	transform: translateY(0);
+	box-shadow: 0 -12px 40px color-mix(in oklab, var(--fg) 8%, transparent);
+}
+
+.palette-out {
+	max-height: 40vh;
+	margin-bottom: 6px;
+	overflow-y: auto;
+	color: var(--dim);
+	white-space: pre-wrap;
+	scrollbar-width: thin;
+	scrollbar-color: var(--rule) transparent;
+}
+
+.palette-out:empty {
+	display: none;
+}
+
+.palette-out .ok {
+	color: var(--ok);
+}
+
+.palette-out .err {
+	color: var(--err);
+}
+
+.palette-line {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+}
+
+.palette-line .ps1 {
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.palette .input-wrap {
+	position: relative;
+	flex: 1;
+	display: flex;
+}
+
+/* Outrank the global text-field rule so the prompt has no underline. */
+.palette input[type="text"] {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	color: var(--fg);
+	font: 400 13px var(--mono);
+	caret-color: var(--fg);
+}
+
+.palette .ghost {
+	position: absolute;
+	left: 0;
+	top: 0;
+	max-width: 100%;
+	overflow: hidden;
+	font: 400 13px var(--mono);
+	color: var(--faint);
+	white-space: pre;
+	pointer-events: none;
+}
+
+.palette .dismiss {
+	color: var(--faint);
+	white-space: nowrap;
+}
+
+/* ── page change ───────────────────────────────────── */
+
+::view-transition-old(root) {
+	animation: 140ms ease both page-out;
+}
+
+::view-transition-new(root) {
+	animation: 320ms var(--ease) both page-in;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* ── reduced motion ────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+	.cursor {
+		animation: none;
+	}
+
+	main > *,
+	.hero > *,
+	.site-index.is-open li {
+		animation-name: fade;
+	}
+
+	.palette,
+	.arr,
+	.menu-icon::before,
+	.menu-icon::after {
+		transition: none;
+	}
+
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+}
+
+/* ── comparison pages ──────────────────────────────── */
+
+.byline {
+	margin: 18px 0 0;
+	color: var(--dim);
+	font-size: 14px;
+}
+
+.disclosure {
+	padding: 16px 18px;
+	margin-bottom: clamp(28px, 4vw, 40px);
+	border: 1px solid var(--rule);
+	font-size: 15px;
+}
+
+.disclosure p {
+	margin: 0;
+}
+
+.disclosure-inline,
+.table-note {
+	color: var(--dim);
+	font-size: 15px;
+}
+
+/* A wide table scrolls sideways on a phone instead of squeezing its columns. */
+.compare-scroll {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.compare-table {
+	min-width: 720px;
+	font-size: 15px;
+}
+
+.compare-table th[scope="row"] {
+	white-space: nowrap;
+}
+
+.cite {
+	font: 500 10px var(--mono);
+	line-height: 0;
+	margin-left: 1px;
+}
+
+.cite a {
+	text-decoration: none;
+	color: var(--dim);
+}
+
+.sources {
+	margin: 0;
+	padding-left: 1.5em;
+	font-size: 14px;
+	color: var(--dim);
+	overflow-wrap: anywhere;
+}
+
+.sources li {
+	margin-bottom: 4px;
+}
+
+.sources li:target {
+	color: var(--fg);
+}
+
+/* ── comparison figures ───────────────────────────── */
+
+/* A figure explains one idea with lines and labels, in the ink of the page. */
+.fig {
+	counter-increment: fig;
+	margin: 32px 0 8px;
+	--fig-line: color-mix(in oklab, var(--fg) 22%, var(--bg));
+}
+
+.fig-body {
+	padding: 22px;
+	border: 1px solid var(--rule);
+	border-radius: 14px;
+	background: var(--wash);
+}
+
+.fig-title {
+	margin: 0 0 18px;
+	font: 500 11px / 1.4 var(--mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.fig figcaption {
+	margin-top: 14px;
+	font: 400 12px / 1.55 var(--mono);
+	color: var(--dim);
+}
+
+.fig figcaption::before {
+	content: "Fig. " counter(fig) " — ";
+	color: var(--faint);
+}
+
+.fig-note {
+	display: block;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--dim);
+}
+
+.fig-name {
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--fg);
+}
+
+/* A spectrum: stops on one line, from one person to the whole team. */
+.spectrum {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(var(--n), 1fr);
+	gap: 16px;
+	margin: 0;
+	padding: 34px 0 0;
+	list-style: none;
+}
+
+.spectrum::before {
+	content: "";
+	position: absolute;
+	top: 9px;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: var(--fg);
+	transform-origin: left;
+}
+
+.spectrum-ends {
+	display: flex;
+	justify-content: space-between;
+	font: 400 11px var(--mono);
+	color: var(--faint);
+}
+
+.spectrum li {
+	position: relative;
+}
+
+.spectrum li::before {
+	content: "";
+	position: absolute;
+	top: -30px;
+	left: 0;
+	width: 9px;
+	height: 9px;
+	border: 1px solid var(--fg);
+	border-radius: 50%;
+	background: var(--bg);
+}
+
+.spectrum li.is-us::before {
+	background: var(--fg);
+}
+
+.spectrum .fig-name {
+	display: block;
+	margin-bottom: 4px;
+}
+
+/* Panels: one small drawing and one sentence each. */
+.panels {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 14px;
+}
+
+.panel {
+	padding: 16px;
+	border: 1px solid var(--rule);
+	border-radius: 10px;
+	background: var(--bg);
+}
+
+.panel.is-us {
+	border-color: var(--fg);
+}
+
+.panel svg {
+	display: block;
+	width: 100%;
+	height: 64px;
+	margin-bottom: 12px;
+	overflow: visible;
+}
+
+.panel .fig-name {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.fig svg .ln {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 1.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.fig svg .soft {
+	fill: none;
+	stroke: var(--fig-line);
+	stroke-width: 1.2;
+	stroke-dasharray: 3 4;
+}
+
+.fig svg .fill {
+	fill: var(--fg);
+}
+
+.fig svg .paper {
+	fill: var(--bg);
+	stroke: var(--fg);
+	stroke-width: 1.2;
+}
+
+.fig svg text {
+	font: 400 10px var(--mono);
+	fill: var(--dim);
+}
+
+/* Lanes: what each option does over a day. */
+.lanes {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 14px 16px;
+	align-items: center;
+}
+
+.lanes-scale {
+	display: flex;
+	justify-content: space-between;
+	font: 400 11px var(--mono);
+	color: var(--faint);
+}
+
+.lane {
+	display: flex;
+	height: 22px;
+	overflow: hidden;
+	border-radius: 6px;
+	background: var(--bg);
+	border: 1px solid var(--rule);
+}
+
+.seg {
+	flex: 0 0 var(--w);
+	display: flex;
+	align-items: center;
+	padding: 0 8px;
+	overflow: hidden;
+	font: 400 10px var(--mono);
+	white-space: nowrap;
+	transform-origin: left;
+}
+
+.seg.run {
+	background: var(--fg);
+	color: var(--bg);
+}
+
+.seg.sleep {
+	background: repeating-linear-gradient(
+		135deg,
+		var(--rule) 0 4px,
+		transparent 4px 8px
+	);
+	color: var(--dim);
+}
+
+.seg.stop {
+	color: var(--faint);
+}
+
+.lanes-legend {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin-top: 4px;
+	font: 400 11px var(--mono);
+	color: var(--dim);
+}
+
+.lanes-legend span::before {
+	content: "";
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	margin-right: 6px;
+	vertical-align: -1px;
+	border: 1px solid var(--rule);
+	border-radius: 3px;
+}
+
+.lanes-legend .run::before {
+	background: var(--fg);
+}
+
+.lanes-legend .sleep::before {
+	background: repeating-linear-gradient(
+		135deg,
+		var(--rule) 0 2px,
+		transparent 2px 4px
+	);
+}
+
+/* Flows: steps joined by arrows. A loop draws its way back. */
+.flows {
+	display: grid;
+	gap: 22px;
+}
+
+.flow-steps {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.flow-steps li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.flow-steps li + li::before {
+	content: "→";
+	color: var(--faint);
+}
+
+.step {
+	padding: 6px 10px;
+	border: 1px solid var(--rule);
+	border-radius: 8px;
+	background: var(--bg);
+	font-size: 14px;
+}
+
+.step.is-gate {
+	border-color: var(--fg);
+	border-style: dashed;
+}
+
+.step.is-us {
+	background: var(--fg);
+	color: var(--bg);
+	border-color: var(--fg);
+}
+
+.flow-loop {
+	display: inline-block;
+	margin-top: 10px;
+	padding-left: 18px;
+	font: 400 12px var(--mono);
+	color: var(--dim);
+	background:
+		no-repeat left center / 12px 12px
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6a4 4 0 1 0 1.2-2.8M2 1v2.6h2.6' fill='none' stroke='%237a7064' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Layers: where each tool sits, from chat down to the computer. */
+.layers {
+	display: grid;
+	gap: 10px;
+}
+
+.layer {
+	display: grid;
+	grid-template-columns: 170px 1fr;
+	gap: 16px;
+	align-items: center;
+	padding: 14px 16px;
+	border: 1px solid var(--rule);
+	border-radius: 10px;
+	background: var(--bg);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.chip {
+	padding: 3px 9px;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	font: 400 12px var(--mono);
+	color: var(--dim);
+}
+
+.chip.is-us {
+	border-color: var(--fg);
+	color: var(--fg);
+}
+
+/* The anatomy of one session: people, the computer, its environment and what it makes. */
+.anatomy {
+	display: grid;
+	grid-template-columns: 1fr 1.3fr 1fr;
+	grid-template-areas:
+		"people env out"
+		"people vm out"
+		"people git out";
+	gap: 12px;
+}
+
+.anatomy > div {
+	padding: 14px;
+	border: 1px solid var(--rule);
+	border-radius: 10px;
+	background: var(--bg);
+}
+
+.anatomy .a-people {
+	grid-area: people;
+}
+
+.anatomy .a-env {
+	grid-area: env;
+}
+
+.anatomy .a-vm {
+	grid-area: vm;
+	border-color: var(--fg);
+}
+
+.anatomy .a-git {
+	grid-area: git;
+}
+
+.anatomy .a-out {
+	grid-area: out;
+}
+
+.anatomy h4 {
+	margin: 0 0 8px;
+	font: 500 11px var(--mono);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+.anatomy .a-item {
+	margin: 0;
+	padding: 3px 0;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--dim);
+}
+
+.anatomy .a-item.is-on {
+	color: var(--fg);
+}
+
+.anatomy .a-item.is-on::before {
+	content: "●";
+	margin-right: 6px;
+	font-size: 8px;
+	vertical-align: 2px;
+}
+
+.vm-screen {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.vm-screen span {
+	padding: 6px 8px;
+	border: 1px solid var(--rule);
+	border-radius: 6px;
+	font: 400 11px var(--mono);
+	color: var(--dim);
+}
+
+.live-dot {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: 6px;
+	border-radius: 50%;
+	background: var(--ok);
+	vertical-align: 1px;
+	animation: live-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+	50% {
+		opacity: 0.35;
+	}
+}
+
+/* Figures draw in as they scroll into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+	.spectrum::before {
+		animation: fig-draw linear both;
+		animation-timeline: view();
+		animation-range: entry 10% cover 40%;
+	}
+
+	.spectrum li,
+	.panel,
+	.layer,
+	.flow,
+	.anatomy > div {
+		animation: fig-rise linear both;
+		animation-timeline: view();
+		animation-range: entry 0% entry 80%;
+	}
+
+	.seg {
+		animation: fig-draw linear both;
+		animation-timeline: view();
+		animation-range: entry 20% cover 45%;
+	}
+
+	.fig svg .ln {
+		stroke-dasharray: 240;
+		animation: fig-stroke linear both;
+		animation-timeline: view();
+		animation-range: entry 10% cover 35%;
+	}
+}
+
+@keyframes fig-draw {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes fig-draw-y {
+	from {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes fig-rise {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+@keyframes fig-stroke {
+	from {
+		stroke-dashoffset: 240;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.fig-body {
+		padding: 16px;
+	}
+
+	.spectrum {
+		grid-template-columns: 1fr;
+		padding: 0 0 0 26px;
+	}
+
+	.spectrum::before {
+		top: 0;
+		bottom: 0;
+		left: 4px;
+		right: auto;
+		width: 1px;
+		height: auto;
+		transform-origin: top;
+		animation-name: fig-draw-y;
+	}
+
+	.spectrum li::before {
+		top: 4px;
+		left: -26px;
+	}
+
+	.spectrum-ends {
+		display: none;
+	}
+
+	.lanes {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.lanes .fig-name {
+		margin-top: 8px;
+	}
+
+	.layer {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.anatomy {
+		grid-template-columns: 1fr;
+		grid-template-areas: "env" "vm" "people" "out" "git";
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fig *,
+	.fig *::before,
+	.spectrum::before,
+	.live-dot {
+		animation: none !important;
+	}
+}
+
+/* ── cookie consent ─────────────────────────────────
+   EU/EEA, UK and Swiss visitors only. A small card in the corner, under the
+   command line (the palette) so pressing / still works. */
+
+.cookie-consent {
+	position: fixed;
+	right: var(--gutter);
+	bottom: var(--gutter);
+	z-index: 45;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	width: min(360px, calc(100vw - 2 * var(--gutter)));
+	padding: 16px;
+	border: 1px solid var(--rule);
+	border-radius: 10px;
+	background: var(--bg);
+	box-shadow: 0 8px 24px rgba(var(--shade, 42, 36, 28), 0.08);
+	animation: fade 600ms ease both;
+}
+
+.cookie-consent p {
+	margin: 0;
+	color: var(--dim);
+	font: 400 13px / 1.55 var(--mono);
+}
+
+.cookie-consent-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+.cookie-consent .btn {
+	height: 34px;
+	padding: 0 14px;
+}
+
+@media (max-width: 600px) {
+	.cookie-consent {
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+		width: auto;
+	}
+}

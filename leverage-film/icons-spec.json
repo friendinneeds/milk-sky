@@ -1,0 +1,7 @@
+{
+  "name": "leverage-dot",
+  "displaySize": 48,
+  "style": {"strokeWidth": 1.5, "cornerRadius": 3.5, "cap": "round", "join": "round",
+            "signature": {"type": "dot", "corner": "top-right", "size": 1.6}, "snap": true},
+  "icons": ["check", "clock", "lock", "arrow"]
+}

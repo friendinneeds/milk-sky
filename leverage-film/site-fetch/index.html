@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-cookie-consent="none">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#2a241c" />
+		<meta name="robots" content="max-image-preview:large" />
+		<title>Leverage Computer — The AI-native operating system for startups</title>
+		<meta name="description" content="The AI-native operating system for startups. Your team and its AI agents work on one persistent computer, with a VM per session, AI governance built in, and Git under everything." />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Leverage Computer" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content="https://leverage.computer/" />
+		<meta property="og:title" content="Leverage Computer — The AI-native operating system for startups" />
+		<meta property="og:description" content="The AI-native operating system for startups. Your team and its AI agents work on one persistent computer. Every session gets its own VM. Claude Code, Codex and Grok Build run side by side. One gateway governs every tool call, and Git keeps every file." />
+		<meta property="og:image" content="https://leverage.computer/assets/og/home.jpg" />
+		<meta property="og:image:width" content="2400" />
+		<meta property="og:image:height" content="1260" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:alt" content="Leverage Computer. The fastest startups run on Leverage. The AI-native operating system that replaces scattered agent tools and legacy team software. Beside it, thousands of fine particle trails orbiting one computer." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content="https://leverage.computer/assets/og/home-x.jpg" />
+		<meta name="twitter:image:alt" content="Leverage Computer. The fastest startups run on Leverage. The AI-native operating system that replaces scattered agent tools and legacy team software. Beside it, thousands of fine particle trails orbiting one computer." />
+		<meta name="twitter:label1" content="Price" />
+		<meta name="twitter:data1" content="$0.50 per agent hour" />
+		<meta name="twitter:label2" content="Access" />
+		<meta name="twitter:data2" content="By request" />
+		<link rel="canonical" href="https://leverage.computer/" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "SoftwareApplication",
+				"name": "Leverage Computer",
+				"url": "https://leverage.computer/",
+				"description": "The AI-native operating system for startups. Your team and its AI agents work on one persistent computer, with a VM per session, AI governance built in, and Git under everything.",
+				"applicationCategory": "BusinessApplication",
+				"operatingSystem": "macOS, web browser",
+				"publisher": {
+					"@id": "https://leverage.computer/#organization"
+				},
+				"offers": {
+					"@type": "Offer",
+					"url": "https://leverage.computer/pricing/",
+					"price": "0.50",
+					"priceCurrency": "USD",
+					"priceSpecification": {
+						"@type": "UnitPriceSpecification",
+						"price": "0.50",
+						"priceCurrency": "USD",
+						"unitText": "agent hour"
+					}
+				},
+				"screenshot": "https://leverage.computer/assets/og/home.jpg",
+				"releaseNotes": "https://leverage.computer/changelog/"
+			}
+		</script>
+		<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="alternate" type="text/markdown" href="/index.md" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://leverage.computer/#organization",
+						"name": "Leverage Computer",
+						"url": "https://leverage.computer/",
+						"logo": "https://leverage.computer/brand/logo-512.png",
+						"description": "The AI-native operating system for startups. Your team and its AI agents work on one persistent computer, with a VM per session, AI governance built in, and Git under everything.",
+						"sameAs": [
+							"https://github.com/leverage-computer"
+						],
+						"email": "founders@leverage.computer"
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://leverage.computer/#website",
+						"name": "Leverage Computer",
+						"alternateName": "Leverage",
+						"url": "https://leverage.computer/",
+						"publisher": {
+							"@id": "https://leverage.computer/#organization"
+						}
+					}
+				]
+			}
+		</script>
+		<script>
+			try {
+				var t = localStorage.getItem('lvg-theme');
+				if (t) document.documentElement.setAttribute('data-theme', t);
+			} catch (e) {}
+		</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=JetBrains+Mono:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/assets/style.css" />
+		<style>
+			/* The animation leads this page, so the text above it stays short. */
+			main {
+				padding-top: calc(var(--head) + clamp(24px, 5vh, 56px));
+			}
+			.hero {
+				padding-bottom: 0;
+			}
+			.manifesto .lede {
+				color: var(--fg);
+			}
+
+			.voice blockquote {
+				margin: 0;
+				color: var(--fg);
+			}
+			.voice figure,
+			.voice blockquote p {
+				margin: 0;
+			}
+			.voice figcaption {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin-top: 16px;
+			}
+			.voice figcaption img {
+				flex: none;
+				width: 40px;
+				height: 40px;
+				border-radius: 50%;
+			}
+
+			/* The subline stays on one line where the screen has room. */
+			.hero .lede {
+				font-size: clamp(16px, 1.3vw, 18px);
+			}
+			@media (min-width: 1100px) {
+				.hero .lede {
+					white-space: nowrap;
+				}
+			}
+
+			/* A floor of machines under the hero. It lies flat and runs to the horizon. */
+			.floor {
+				position: relative;
+				left: 50%;
+				width: 100vw;
+				height: clamp(240px, 30vw, 400px);
+				margin: clamp(-96px, -5vw, -32px) 0 0 -50vw;
+				overflow: hidden;
+				pointer-events: none;
+				-webkit-mask-image:
+					linear-gradient(transparent, #000 55%, #000 86%, transparent),
+					linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+				mask-image:
+					linear-gradient(transparent, #000 55%, #000 86%, transparent),
+					linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+				-webkit-mask-composite: source-in;
+				mask-composite: intersect;
+			}
+			.floor canvas {
+				position: absolute;
+				left: -30vw;
+				bottom: -8%;
+				width: 160vw;
+				height: 1100px;
+				transform-origin: 50% 100%;
+				transform: perspective(900px) rotateX(64deg);
+			}
+			@media (max-width: 700px) {
+				.floor {
+					margin-top: 20px;
+				}
+			}
+		</style>
+		<script>
+		  !function(e){"use strict";var a=e&&e.namespace;if(a&&e.profileId&&e.cdn){var r=window[a];if(r&&Array.isArray(r)||(r=window[a]=[]),!r.initialized&&!r._loaded)if(r._loaded)console&&console.warn("[Radar] Duplicate initialization attempted");else{r._loaded=!0;["track","page","identify","group","alias","ready","debug","on","off","once","trackClick","trackSubmit","trackLink","trackForm","pageview","screen","reset","register","setAnonymousId","addSourceMiddleware","addIntegrationMiddleware","addDestinationMiddleware"].forEach((function(e){var i;r[e]=(i=e,function(){var e=window[a];if(e.initialized)return e[i].apply(e,arguments);var r=[].slice.call(arguments);return r.unshift(i),e.push(r),e})})),r.bootstrap=function(){var a=document.createElement("script");a.async=!0,a.type="text/javascript",a.id="__radar__",a.dataset.settings=JSON.stringify(e),a.src="https://"+e.cdn+"/releases/latest/radar.min.js";var r=document.scripts[0];r.parentNode.insertBefore(a,r)},r.bootstrap()}}else"undefined"!=typeof console&&console.error("[Radar] Configuration incomplete")}(function(c){var h=document.documentElement,r=h.getAttribute("data-cookie-consent");if(r!=="required"&&r!=="none"){try{r=/^Europe\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?"required":"none"}catch(x){r="none"}h.setAttribute("data-cookie-consent",r)}var a=null;try{a=localStorage.getItem("lvg-cookie-consent")}catch(x){}c.waitForConsent=r==="required"&&a!=="accepted";return c}({"cdn":"cdn.snitcher.com","apiEndpoint":"radar.snitcher.com","profileId":"roBeVhIznp5","namespace":"Monaco","waitForConsent":false}));
+		</script>
+	</head>
+	<body>
+		<main>
+			<section class="hero">
+				<h1>The fastest startups run on Leverage.<span class="cursor" aria-hidden="true"></span></h1>
+				<p class="lede">The AI-native operating system that replaces scattered agent tools and legacy team software.</p>
+				<div class="cta-row">
+					<a class="btn" href="/request-access/">Request access <span class="arr">→</span></a>
+				</div>
+			</section>
+
+			<div class="floor" aria-hidden="true"><canvas id="floor"></canvas></div>
+
+			<section class="sec voice">
+				<p class="eyebrow">Customers</p>
+				<figure>
+					<blockquote class="lede">
+						<p>“We moved our whole team off Slack and onto Leverage Computer. Our people and agents now run the company together.”</p>
+					</blockquote>
+					<figcaption class="small">
+						<img src="/assets/customers/ali-ahmed.webp" alt="" width="40" height="40" />
+						<span><a href="https://www.aliahmed.ai/">Ali Ahmed</a>, San Francisco Consulting Group. Previously co-founder of Brev, acquired by NVIDIA.</span>
+					</figcaption>
+				</figure>
+			</section>
+
+			<section class="sec manifesto">
+				<p class="eyebrow">What it is</p>
+				<p class="lede" data-ink>
+					It is <a href="/compute/">one persistent computer</a>: your files,
+					memory and history stay, across every session and every teammate.
+					Inside it, every agent gets its own machine.
+				</p>
+				<p class="lede" data-ink>
+					<a href="/harnesses/">Claude Code, Codex and Grok Build</a> run side
+					by side, on your plans or ours. Every call to your tools goes through
+					<a href="/governance/">one gateway</a>, and a person approves what
+					matters. Every file, skill and decision lives <a href="/git/">in Git</a>.
+				</p>
+				<p class="lede" data-ink>
+					Your team <a href="/teams/">works in the open</a>: anyone can watch a
+					session, steer it, or pick it up. And the computer
+					<a href="/automations/">keeps working while you sleep</a>.
+				</p>
+			</section>
+
+			<section class="sec" id="platform">
+				<p class="eyebrow">The platform</p>
+				<h2>What the computer is made of.</h2>
+				<ol class="index">
+					<li><a href="/teams/"><span class="n">01</span><span class="t">Multiplayer</span><span class="d">Work in the open</span></a></li>
+					<li><a href="/git/"><span class="n">02</span><span class="t">Knowledge</span><span class="d">Git under everything</span></a></li>
+					<li><a href="/harnesses/"><span class="n">03</span><span class="t">Inference</span><span class="d">Every harness, one workspace</span></a></li>
+					<li><a href="/compute/"><span class="n">04</span><span class="t">Compute</span><span class="d">The computer underneath</span></a></li>
+					<li><a href="/governance/"><span class="n">05</span><span class="t">Governance</span><span class="d">AI governance built in</span></a></li>
+					<li><a href="/automations/"><span class="n">06</span><span class="t">Automations</span><span class="d">Always on</span></a></li>
+				</ol>
+			</section>
+
+			<section class="sec">
+				<p class="eyebrow">Pricing</p>
+				<h2>$0.50 per agent hour</h2>
+				<p class="dim">
+					Nothing while it sleeps. No seats and no subscription.
+					
+					<a href="/pricing/">See pricing</a>
+				</p>
+			</section>
+
+			<section class="sec">
+				<h2>The same place your team talks is the place your agents work.</h2>
+				<div class="cta-row">
+					<a class="btn" href="/request-access/">Request access <span class="arr">→</span></a>
+					
+					<a class="alink" href="/thesis/"><span>Read the thesis</span> <span class="arr">→</span></a>
+				</div>
+			</section>
+		</main>
+
+		<script>
+			// Each square is a machine. Machines wake, work and sleep, and work moves between them.
+			(function () {
+				var canvas = document.getElementById("floor");
+				if (!canvas || !canvas.getContext) return;
+				var ctx = canvas.getContext("2d");
+				var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+				var STEP = 22;
+				var SIGNAL = [226, 88, 26];
+				var ink = [42, 36, 28];
+				var W = 0, H = 0, cols = 0, rows = 0, cells = [], routes = [];
+
+				function readInk() {
+					var hex = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim().match(/^#([0-9a-f]{6})$/i);
+					if (hex) ink = [0, 2, 4].map(function (i) { return parseInt(hex[1].slice(i, i + 2), 16); });
+				}
+				// A fixed value for each cell, so the floor plan does not change between draws.
+				function hash(x, y) {
+					var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+					return n - Math.floor(n);
+				}
+				// Machines stand in blocks, with aisles between the blocks.
+				function isMachine(c, r) {
+					if (c % 9 === 8 || r % 6 === 5) return false;
+					return hash(Math.floor(c / 9) + 3, Math.floor(r / 6) + 7) > 0.34;
+				}
+				function resize() {
+					var dpr = Math.min(2, devicePixelRatio || 1);
+					W = canvas.clientWidth;
+					H = canvas.clientHeight;
+					canvas.width = W * dpr;
+					canvas.height = H * dpr;
+					ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+					cols = Math.ceil(W / STEP);
+					rows = Math.ceil(H / STEP);
+					cells = [];
+					for (var r = 0; r < rows; r++)
+						for (var c = 0; c < cols; c++)
+							cells.push({ c: c, r: r, m: isMachine(c, r), heat: 0, hot: hash(c + 11, r + 5) > 0.93, sig: false });
+					routes = [];
+					readInk();
+				}
+				function cellAt(c, r) {
+					return c >= 0 && r >= 0 && c < cols && r < rows ? cells[r * cols + c] : null;
+				}
+				function wake() {
+					var cell = cells[(Math.random() * cells.length) | 0];
+					if (!cell || !cell.m) return;
+					cell.heat = 1;
+					if (Math.random() < 0.5) {
+						var across = Math.random() < 0.6, dir = Math.random() < 0.5 ? 1 : -1;
+						routes.push({ c: cell.c, r: cell.r, dc: across ? dir : 0, dr: across ? 0 : dir, left: 6 + ((Math.random() * 22) | 0), t: 0, sig: cell.hot });
+					}
+				}
+				function rgba(color, alpha) {
+					return "rgba(" + color[0] + "," + color[1] + "," + color[2] + "," + alpha.toFixed(3) + ")";
+				}
+				function draw() {
+					ctx.clearRect(0, 0, W, H);
+					for (var i = 0; i < cells.length; i++) {
+						var k = cells[i], x = k.c * STEP, y = k.r * STEP, size;
+						if (k.m) {
+							var lit = (k.hot || k.sig) && k.heat > 0.05;
+							ctx.fillStyle = rgba(lit ? SIGNAL : ink, lit ? 0.25 + 0.75 * k.heat : 0.09 + 0.6 * k.heat);
+							size = 14 + 3 * k.heat;
+						} else {
+							ctx.fillStyle = rgba(ink, 0.05 + 0.5 * k.heat);
+							size = 2 + 4 * k.heat;
+						}
+						ctx.fillRect(x + (STEP - size) / 2, y + (STEP - size) / 2, size, size);
+						if (k.heat > 0) {
+							k.heat = Math.max(0, k.heat - 0.009);
+							if (k.heat === 0) k.sig = false;
+						}
+					}
+				}
+				function step() {
+					// A larger floor wakes more machines, so every screen looks equally busy.
+					for (var n = Math.max(1, Math.round(cells.length / 1100)); n > 0; n--) wake();
+					for (var j = routes.length - 1; j >= 0; j--) {
+						var route = routes[j];
+						route.t += 0.5;
+						if (route.t < 1) continue;
+						route.t = 0;
+						route.c += route.dc;
+						route.r += route.dr;
+						route.left--;
+						var cell = cellAt(route.c, route.r);
+						if (!cell || route.left <= 0) {
+							if (cell && cell.m) cell.heat = 1;
+							routes.splice(j, 1);
+							continue;
+						}
+						cell.heat = Math.max(cell.heat, cell.m ? 0.75 : 0.9);
+						if (route.sig) cell.sig = true;
+					}
+					draw();
+				}
+
+				resize();
+				addEventListener("resize", resize);
+				// A theme change gives the floor a new ink color.
+				new MutationObserver(function () {
+					readInk();
+					if (still) draw();
+				}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+				if (still) {
+					cells.forEach(function (k) { if (k.m && hash(k.c + 1, k.r + 2) > 0.9) k.heat = 0.7; });
+					draw();
+					return;
+				}
+				var last = 0;
+				(function loop(now) {
+					requestAnimationFrame(loop);
+					if (now - last < 33) return;
+					last = now;
+					// Draw only while the floor is on the screen.
+					var box = canvas.getBoundingClientRect();
+					if (box.bottom > 0 && box.top < innerHeight) step();
+				})(0);
+			})();
+		</script>
+		<script defer src="/assets/nav.js"></script>
+	</body>
+</html>

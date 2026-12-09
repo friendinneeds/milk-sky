@@ -1,0 +1,43 @@
+{
+  "source_url": "https://leverage.computer/",
+  "captured_on": "2026-12-09",
+  "bundle_file": "index.html",
+  "people": [],
+  "cases": [],
+  "stats": [
+    {"value": "$0.50", "label": "per agent hour", "source": "leverage.computer/pricing"},
+    {"value": "2 CPU, 4 GB", "label": "Standard machine", "source": "leverage.computer/compute"}
+  ],
+  "conferences": [],
+  "chart_series": [],
+  "film_copy": {
+    "hero": "The fastest startups run on Leverage.",
+    "machine_line": "Every agent gets its own machine.",
+    "machine_name": "Standard",
+    "machine_spec": "2 CPU, 4 GB",
+    "machine_parts": ["Terminal", "Browser", "Persistent disk"],
+    "harness_line": "Claude Code, Codex and Grok Build, side by side.",
+    "harnesses": ["Claude Code", "Codex", "Grok Build"],
+    "harness_note": "On your plans or ours",
+    "gateway_label": "One gateway for every tool call",
+    "gateway_line": "A person approves what matters.",
+    "tool_read": "GitHub: read pull request",
+    "tool_send": "Slack: send message",
+    "state_runs": "Runs",
+    "state_wait": "Waits for a person",
+    "state_ok": "Approved",
+    "approve": "Approve",
+    "deny": "Deny",
+    "git_line": "Every file, skill and decision lives in Git.",
+    "git_rows": [["Instructions", "AGENTS.md"], ["Memory", "memory/"], ["Skills", "skills/"]],
+    "git_note": "Every completed agent turn is committed",
+    "sleep_line": "It keeps working while you sleep.",
+    "automation_time": "09:00 on weekdays",
+    "automation_task": "Writes the standup digest",
+    "price": "$0.50 per agent hour",
+    "price_note": "Nothing while it sleeps",
+    "brand": "Leverage Computer",
+    "closing": "The AI-native operating system for startups.",
+    "url": "leverage.computer"
+  }
+}
